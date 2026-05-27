@@ -169,3 +169,137 @@ body {
 .animate-fade-rise-delay-3 { animation: fade-rise 0.8s ease-out 0.3s forwards; opacity: 0; }
 .animate-fade-rise-delay-4 { animation: fade-rise 0.8s ease-out 0.4s forwards; opacity: 0; }
 .animate-pulse-pending { animation: pulse-pending 2s ease-in-out infinite; }
+
+/* ============================================================
+   Responsive layout classes
+   ============================================================ */
+
+/* Chapter scroll sections (Problem / Solution) */
+.chapter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+.chapter-item {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.chapter-mobile-visual {
+  display: none;
+  justify-content: center;
+  margin-top: 40px;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Setup 3-column grid */
+.setup-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.setup-connector { display: block; }
+
+/* Stats 3-column grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  text-align: center;
+}
+
+/* Section vertical padding helpers */
+.section-xl-vpad  { padding-top: 160px; padding-bottom: 160px; }
+.section-lg-vpad  { padding-top: 140px; padding-bottom: 140px; }
+.section-xxl-vpad { padding-top: 180px; padding-bottom: 180px; }
+
+/* WhatsApp chaos comparison */
+.whatsapp-chaos-visual {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Sheet → message flow */
+.sheet-to-msg-visual {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 440px;
+}
+.sheet-to-msg-arrow {
+  flex: 1;
+  position: relative;
+  height: 4px;
+}
+
+/* ---- Tablet (≤1024px) ---------------------------------------- */
+@media (max-width: 1024px) {
+  .chapter-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .chapter-sticky-col {
+    display: none !important;
+  }
+  .chapter-mobile-visual {
+    display: flex;
+  }
+  .chapter-item {
+    min-height: auto;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .setup-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .setup-connector { display: none; }
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-xl-vpad  { padding-top: 96px;  padding-bottom: 96px; }
+  .section-lg-vpad  { padding-top: 80px;  padding-bottom: 80px; }
+  .section-xxl-vpad { padding-top: 80px;  padding-bottom: 80px; }
+}
+
+/* ---- Mobile (≤640px) ----------------------------------------- */
+@media (max-width: 640px) {
+  .whatsapp-chaos-visual {
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+  }
+  .whatsapp-chaos-visual > div {
+    width: 100%;
+    max-width: 340px;
+  }
+  .sheet-to-msg-visual {
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+    gap: 12px;
+  }
+  .sheet-to-msg-arrow {
+    transform: rotate(90deg);
+    flex: none;
+    width: 60px;
+  }
+  .section-xl-vpad  { padding-top: 64px; padding-bottom: 64px; }
+  .section-lg-vpad  { padding-top: 56px; padding-bottom: 56px; }
+  .section-xxl-vpad { padding-top: 64px; padding-bottom: 64px; }
+}

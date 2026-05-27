@@ -4,10 +4,15 @@ import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+}
+
 export const metadata: Metadata = {
   title: 'FollowUp — WhatsApp Appointment Reminders for Clinics',
   description:
-    'Automated WhatsApp reminders for Indian clinics and salons. Paste your Google Sheet, we handle the rest.',
+    'Automated WhatsApp appointment reminders for Indian clinics, salons, and studios. Paste your Google Sheet, we handle the rest.',
 }
 
 export default function RootLayout({

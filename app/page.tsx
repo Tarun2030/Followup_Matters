@@ -10,7 +10,6 @@ type ChapterDef = {
   id: string
   heading: string
   body: string
-  visual: React.ReactNode
 }
 
 // ---------------------------------------------------------------------------
@@ -88,11 +87,11 @@ function Nav() {
       background: 'rgba(13,15,20,0.8)',
       borderBottom: '1px solid rgba(255,255,255,0.06)',
     }}>
-      <div className="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-5 flex items-center justify-between">
         <span className="font-serif" style={{ fontSize: 22, color: 'var(--text-on-dark)' }}>FollowUp</span>
-        <div className="flex items-center gap-8">
-          <a href="#problem" style={{ color: 'var(--text-grey)', fontSize: 14, textDecoration: 'none' }}>How it works</a>
-          <a href="#pricing" style={{ color: 'var(--text-grey)', fontSize: 14, textDecoration: 'none' }}>Pricing</a>
+        <div className="flex items-center gap-4 md:gap-8">
+          <a href="#problem" className="hidden md:block" style={{ color: 'var(--text-grey)', fontSize: 14, textDecoration: 'none' }}>How it works</a>
+          <a href="#pricing" className="hidden md:block" style={{ color: 'var(--text-grey)', fontSize: 14, textDecoration: 'none' }}>Pricing</a>
           <Link href="/login" className="cta-primary" style={{ padding: '8px 20px', fontSize: 14 }}>Get Started</Link>
         </div>
       </div>
@@ -118,7 +117,8 @@ function PhoneMockup() {
   return (
     <div style={{ animation: 'phone-float 4s ease-in-out infinite' }}>
       <div style={{
-        width: 300,
+        width: '100%',
+        maxWidth: 300,
         background: '#1A1F2A',
         borderRadius: 36,
         padding: 14,
@@ -216,13 +216,13 @@ function Hero() {
         <div className="orb orb-indigo" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-8 pt-32 pb-24 w-full" style={{ position: 'relative', zIndex: 1 }}>
+      <div className="max-w-7xl mx-auto px-4 md:px-8 pt-24 md:pt-32 pb-12 md:pb-24 w-full" style={{ position: 'relative', zIndex: 1 }}>
         <div className="grid md:grid-cols-2 gap-16 items-center">
           {/* Left copy */}
           <div>
             <div className="animate-fade-rise" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(42,157,143,0.1)', border: '1px solid rgba(42,157,143,0.25)', borderRadius: 9999, padding: '5px 14px', marginBottom: 28 }}>
               <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--teal)', display: 'inline-block' }} />
-              <span style={{ fontSize: 12, color: 'var(--teal)', letterSpacing: 0.5 }}>Now available for Indian clinics</span>
+              <span style={{ fontSize: 12, color: 'var(--teal)', letterSpacing: 0.5 }}>For clinics, salons & studios across India</span>
             </div>
 
             <h1 className="animate-fade-rise font-serif" style={{
@@ -232,7 +232,7 @@ function Hero() {
               fontWeight: 400,
               marginBottom: 24,
             }}>
-              Your patients forget their appointments.<br />Every single week.
+              Your clients forget their appointments.<br />Every single week.
             </h1>
 
             <p className="animate-fade-rise-delay-1" style={{
@@ -251,7 +251,7 @@ function Hero() {
             </div>
 
             <p className="animate-fade-rise-delay-3" style={{ marginTop: 20, fontSize: 12, color: 'var(--text-grey)' }}>
-              ₹1,500/month per clinic. No setup fee. Cancel anytime.
+              ₹1,500/month per location. No setup fee. Cancel anytime.
             </p>
           </div>
 
@@ -353,7 +353,7 @@ function CalendarLossVisual({ visible }: { visible: boolean }) {
 
 function WhatsAppChaosVisual() {
   return (
-    <div style={{ display: 'flex', gap: 16, width: '100%', maxWidth: 400 }}>
+    <div className="whatsapp-chaos-visual">
       {/* Left — manual chaos */}
       <div className="glass-dark" style={{ flex: 1, padding: 16 }}>
         <div style={{ fontSize: 10, color: 'var(--red)', marginBottom: 10, letterSpacing: 1, textTransform: 'uppercase' }}>Manual</div>
@@ -378,7 +378,7 @@ function WhatsAppChaosVisual() {
 
 function SheetToMessageVisual() {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 24, width: '100%', maxWidth: 440 }}>
+    <div className="sheet-to-msg-visual">
       {/* Sheet box */}
       <div className="glass-dark" style={{ padding: 20, textAlign: 'center', minWidth: 110 }}>
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style={{ marginBottom: 8 }}>
@@ -389,7 +389,7 @@ function SheetToMessageVisual() {
       </div>
 
       {/* Animated arrow */}
-      <div style={{ flex: 1, position: 'relative', height: 4 }}>
+      <div className="sheet-to-msg-arrow">
         <svg style={{ width: '100%', height: 4 }} preserveAspectRatio="none" viewBox="0 0 100 4">
           <line x1="0" y1="2" x2="88" y2="2" stroke="var(--teal)" strokeWidth="1.5" strokeDasharray="4 4" style={{ animation: 'marching 1s linear infinite' }}/>
           <path d="M88 0l6 2-6 2" fill="none" stroke="var(--teal)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -524,39 +524,37 @@ function DashboardTableVisual({ visible }: { visible: boolean }) {
 function ProblemSection() {
   const { setChapterRef, activeIndex } = useActiveChapter(3)
 
-  const visuals = [
-    <MissedCallsVisual key="calls" visible={activeIndex === 0} />,
-    <CalendarLossVisual key="calendar" visible={activeIndex === 1} />,
-    <WhatsAppChaosVisual key="chaos" />,
-  ]
-
-  const chapters: ChapterDef[] = [
+  const chapters = [
     {
       id: 'p1',
-      heading: 'Monday morning. Your receptionist calls 12 patients. Reaches 4.',
-      body: 'Most clinics in India still rely on phone calls to confirm appointments. Your staff spends 30–45 minutes every morning on hold, busy tones, and voicemails nobody listens to. The other 8 patients find out tomorrow when they forget to show up.',
-      visual: visuals[0],
+      heading: 'Monday morning. Your staff calls 12 clients. Reaches 4.',
+      body: 'Most clinics, salons, and studios in India still rely on phone calls to confirm appointments. Your staff spends 30–45 minutes every morning on hold, busy tones, and voicemails nobody listens to. The other 8 clients find out tomorrow when they forget to show up.',
     },
     {
       id: 'p2',
-      heading: 'The average Indian clinic loses ₹18,000 every month to no-shows.',
-      body: 'Four to six missed appointments per week is normal. At ₹750 average per appointment, that\'s ₹3,000–₹4,500 gone per week. Money that was already on your calendar. Already expected. Just never collected.',
-      visual: visuals[1],
+      heading: 'The average Indian clinic or salon loses ₹18,000 every month to no-shows.',
+      body: 'Four to six missed appointments per week is normal. At ₹750 average per booking, that\'s ₹3,000–₹4,500 gone per week. Money that was already on your calendar. Already expected. Just never collected.',
     },
     {
       id: 'p3',
       heading: 'WhatsApp works. Doing it manually doesn\'t.',
-      body: 'You\'ve probably already tried sending WhatsApp reminders yourself. It works when you remember. When you\'re not in surgery. When your phone is charged. Manual means inconsistent. Inconsistent means still missing appointments.',
-      visual: visuals[2],
+      body: 'You\'ve probably already tried sending WhatsApp reminders yourself. It works when you remember. When you\'re not with a client. When your phone is charged. Manual means inconsistent. Inconsistent means still missing appointments.',
     },
   ]
 
+  const renderVisual = (i: number) => {
+    if (i === 0) return <MissedCallsVisual visible={activeIndex === 0} />
+    if (i === 1) return <CalendarLossVisual visible={activeIndex === 1} />
+    return <WhatsAppChaosVisual />
+  }
+
   return (
     <section id="problem" style={{ background: 'var(--bg-navy)', position: 'relative' }}>
-      <div className="max-w-7xl mx-auto px-8" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80 }}>
+      <div className="chapter-grid max-w-7xl mx-auto px-4 md:px-8">
+        {/* Text column */}
         <div>
           {chapters.map((chapter, i) => (
-            <div key={chapter.id} ref={setChapterRef(i)} style={{ minHeight: '90vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingTop: 80, paddingBottom: 80 }}>
+            <div key={chapter.id} ref={setChapterRef(i)} className="chapter-item">
               <div style={{ fontSize: 12, letterSpacing: 2, textTransform: 'uppercase', color: 'var(--teal)', marginBottom: 20 }}>
                 {String(i + 1).padStart(2, '0')}
               </div>
@@ -566,10 +564,15 @@ function ProblemSection() {
               <p style={{ fontSize: 17, lineHeight: 1.7, color: 'var(--text-muted)', maxWidth: 460 }}>
                 {chapter.body}
               </p>
+              {/* Mobile visual — hidden on desktop via CSS */}
+              <div className="chapter-mobile-visual">
+                {renderVisual(i)}
+              </div>
             </div>
           ))}
         </div>
-        <div>
+        {/* Desktop sticky visual column */}
+        <div className="chapter-sticky-col">
           <div style={{ position: 'sticky', top: 80, height: 'calc(100vh - 160px)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div style={{ position: 'relative', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               {chapters.map((chapter, i) => (
@@ -582,7 +585,7 @@ function ProblemSection() {
                   transition: 'opacity 300ms ease, transform 300ms ease',
                   pointerEvents: activeIndex === i ? 'auto' : 'none',
                 }}>
-                  {chapter.visual}
+                  {renderVisual(i)}
                 </div>
               ))}
             </div>
@@ -600,39 +603,37 @@ function ProblemSection() {
 function SolutionSection() {
   const { setChapterRef, activeIndex } = useActiveChapter(3)
 
-  const visuals = [
-    <SheetToMessageVisual key="sheet" />,
-    <TypingMessageVisual key="typing" visible={activeIndex === 1} />,
-    <DashboardTableVisual key="dashboard" visible={activeIndex === 2} />,
-  ]
-
-  const chapters: ChapterDef[] = [
+  const chapters = [
     {
       id: 's1',
       heading: 'FollowUp reads your Google Sheet. Sends reminders. You do nothing.',
-      body: 'You already have a spreadsheet with your appointments. Patient name. Phone number. Date. Time. That\'s all we need. Every evening at 6PM, FollowUp reads tomorrow\'s appointments and sends each patient a WhatsApp message. Automatically.',
-      visual: visuals[0],
+      body: 'You already have a spreadsheet with your appointments. Client name. Phone number. Date. Time. That\'s all we need. Every evening at 6PM, FollowUp reads tomorrow\'s appointments and sends each client a WhatsApp message. Automatically.',
     },
     {
       id: 's2',
       heading: 'A message that feels personal. Not like a robot sent it.',
-      body: '94% of WhatsApp messages are read within 3 minutes of delivery. Your patients see their name, their clinic, their time. It feels like you called.',
-      visual: visuals[1],
+      body: '94% of WhatsApp messages are read within 3 minutes of delivery. Your clients see their name, your business, their appointment time. It feels like you called.',
     },
     {
       id: 's3',
       heading: 'One dashboard. Every reply. No chasing.',
-      body: 'When patients reply YES or NO, it shows up instantly in your dashboard. You walk in Tuesday morning knowing exactly who\'s coming. Green, amber, grey.',
-      visual: visuals[2],
+      body: 'When clients reply YES or NO, it shows up instantly in your dashboard. You walk in the next morning knowing exactly who\'s coming. Green, amber, grey.',
     },
   ]
 
+  const renderVisual = (i: number) => {
+    if (i === 0) return <SheetToMessageVisual />
+    if (i === 1) return <TypingMessageVisual visible={activeIndex === 1} />
+    return <DashboardTableVisual visible={activeIndex === 2} />
+  }
+
   return (
     <section id="solution" style={{ background: 'var(--bg-deep)', position: 'relative' }}>
-      <div className="max-w-7xl mx-auto px-8" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80 }}>
+      <div className="chapter-grid max-w-7xl mx-auto px-4 md:px-8">
+        {/* Text column */}
         <div>
           {chapters.map((chapter, i) => (
-            <div key={chapter.id} ref={setChapterRef(i)} style={{ minHeight: '90vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingTop: 80, paddingBottom: 80 }}>
+            <div key={chapter.id} ref={setChapterRef(i)} className="chapter-item">
               <div style={{ fontSize: 12, letterSpacing: 2, textTransform: 'uppercase', color: 'var(--teal)', marginBottom: 20 }}>
                 {String(i + 1).padStart(2, '0')}
               </div>
@@ -642,10 +643,15 @@ function SolutionSection() {
               <p style={{ fontSize: 17, lineHeight: 1.7, color: 'var(--text-muted)', maxWidth: 460 }}>
                 {chapter.body}
               </p>
+              {/* Mobile visual — hidden on desktop via CSS */}
+              <div className="chapter-mobile-visual">
+                {renderVisual(i)}
+              </div>
             </div>
           ))}
         </div>
-        <div>
+        {/* Desktop sticky visual column */}
+        <div className="chapter-sticky-col">
           <div style={{ position: 'sticky', top: 80, height: 'calc(100vh - 160px)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div style={{ position: 'relative', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               {chapters.map((chapter, i) => (
@@ -658,7 +664,7 @@ function SolutionSection() {
                   transition: 'opacity 300ms ease, transform 300ms ease',
                   pointerEvents: activeIndex === i ? 'auto' : 'none',
                 }}>
-                  {chapter.visual}
+                  {renderVisual(i)}
                 </div>
               ))}
             </div>
@@ -720,9 +726,9 @@ function SetupSection() {
   void lineRef
 
   return (
-    <section style={{ background: 'var(--bg-navy)', padding: '160px 0' }}>
-      <div className="max-w-7xl mx-auto px-8">
-        <div style={{ textAlign: 'center', marginBottom: 96 }}>
+    <section className="section-xl-vpad" style={{ background: 'var(--bg-navy)' }}>
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
+        <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <h2 className="font-serif" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)', color: 'var(--text-on-dark)', fontWeight: 400, lineHeight: 1.1, marginBottom: 16 }}>
             Setup takes 2 minutes. Not 2 days.
           </h2>
@@ -732,8 +738,8 @@ function SetupSection() {
         </div>
 
         <div ref={ref} style={{ position: 'relative' }}>
-          {/* SVG dashed connector */}
-          <svg aria-hidden style={{ position: 'absolute', top: '35%', left: 0, width: '100%', height: 4, zIndex: 0, pointerEvents: 'none' }}
+          {/* SVG dashed connector — desktop only */}
+          <svg aria-hidden className="setup-connector" style={{ position: 'absolute', top: '35%', left: 0, width: '100%', height: 4, zIndex: 0, pointerEvents: 'none' }}
                preserveAspectRatio="none" viewBox="0 0 1000 4">
             <line
               ref={lineRef}
@@ -746,7 +752,7 @@ function SetupSection() {
             />
           </svg>
 
-          <div style={{ position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32 }}>
+          <div className="setup-grid">
             {steps.map((step, i) => (
               <div key={i} className="glass-dark card-hover" style={{
                 padding: '40px 32px',
@@ -781,8 +787,8 @@ function SetupSection() {
 function StakesSection() {
   const { ref, inView } = useInView(0.2)
   return (
-    <section style={{ background: 'var(--bg-dark)', padding: '180px 0' }}>
-      <div ref={ref} className="max-w-5xl mx-auto px-8" style={{
+    <section className="section-xxl-vpad" style={{ background: 'var(--bg-dark)' }}>
+      <div ref={ref} className="max-w-5xl mx-auto px-4 md:px-8" style={{
         opacity: inView ? 1 : 0,
         transform: inView ? 'translateY(0)' : 'translateY(30px)',
         transition: 'opacity 0.9s ease, transform 0.9s ease',
@@ -797,10 +803,10 @@ function StakesSection() {
           Every day you wait is another Monday morning of missed calls.
         </h2>
         <p style={{ fontSize: 19, lineHeight: 1.7, color: 'var(--text-muted)', maxWidth: 600 }}>
-          The clinics signing up this month will have a 30% better no-show rate by next month. Their patients will feel more attended to. Their receptionists will stop dreading Monday mornings.
+          The clinics and salons signing up this month will have a 30% better no-show rate by next month. Their clients will feel more attended to. Their staff will stop dreading Monday mornings.
         </p>
         <p style={{ marginTop: 20, fontSize: 19, lineHeight: 1.7, color: 'var(--text-muted)', maxWidth: 600 }}>
-          You already have the spreadsheet. You already have the patients. You&apos;re just missing the automation.
+          You already have the spreadsheet. You already have the clients. You&apos;re just missing the automation.
         </p>
       </div>
     </section>
@@ -818,12 +824,12 @@ function StatsSection() {
   const rate = useCountUp(87, 1000, inView)
 
   return (
-    <section style={{ background: 'var(--bg-stats)', padding: '140px 0' }}>
-      <div ref={ref} className="max-w-6xl mx-auto px-8" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 48, textAlign: 'center' }}>
+    <section className="section-lg-vpad" style={{ background: 'var(--bg-stats)' }}>
+      <div ref={ref} className="stats-grid max-w-6xl mx-auto px-4 md:px-8">
         {[
-          { value: `${clinics}+`, label: 'Indian clinics using FollowUp' },
+          { value: `${clinics}+`, label: 'Indian businesses using FollowUp' },
           { value: `${reminders.toLocaleString()}+`, label: 'Reminders sent this month' },
-          { value: `${rate}%`, label: 'Average patient reply rate' },
+          { value: `${rate}%`, label: 'Average client reply rate' },
         ].map(s => (
           <div key={s.label}>
             <div className="font-serif" style={{ fontSize: '5rem', lineHeight: 1, color: 'var(--text-on-dark)', fontWeight: 400 }}>
@@ -845,8 +851,8 @@ function StatsSection() {
 
 function PricingSection() {
   return (
-    <section id="pricing" style={{ background: 'var(--bg-light)', padding: '160px 0' }}>
-      <div className="max-w-4xl mx-auto px-8" style={{ textAlign: 'center' }}>
+    <section id="pricing" className="section-xl-vpad" style={{ background: 'var(--bg-light)' }}>
+      <div className="max-w-4xl mx-auto px-4 md:px-8" style={{ textAlign: 'center' }}>
         <h2 className="font-serif" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)', color: 'var(--text-on-light)', fontWeight: 400, lineHeight: 1.15, marginBottom: 20 }}>
           ₹1,500 a month.<br />Less than one missed appointment.
         </h2>
@@ -864,7 +870,7 @@ function PricingSection() {
           textAlign: 'left',
         }}>
           <div className="font-serif" style={{ fontSize: '3.5rem', lineHeight: 1, color: 'var(--text-on-light)', fontWeight: 400 }}>₹1,500</div>
-          <div style={{ fontSize: 15, color: '#6B7280', marginTop: 6, marginBottom: 32 }}>/ month per clinic</div>
+          <div style={{ fontSize: 15, color: '#6B7280', marginTop: 6, marginBottom: 32 }}>/ month per location</div>
 
           <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 36px', display: 'flex', flexDirection: 'column', gap: 14 }}>
             {[
@@ -872,7 +878,7 @@ function PricingSection() {
               'Automated daily sends at 6PM',
               'Reply tracking dashboard',
               'Google Sheets sync',
-              'Patient reply history',
+              'Client reply history',
             ].map(f => (
               <li key={f} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 15, color: 'var(--text-on-light)' }}>
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -926,16 +932,16 @@ function FAQSection() {
   const [open, setOpen] = useState<number | null>(0)
 
   const faqs = [
-    { q: "What if my patients don't use WhatsApp?", a: "97% of Indian smartphone users do. For the rare patient who doesn't, your dashboard flags them so your receptionist can call." },
-    { q: "Does my patient data stay private?", a: "Data never leaves your Google Sheet. We only read appointment times and phone numbers — nothing is stored elsewhere." },
+    { q: "What if my clients don't use WhatsApp?", a: "97% of Indian smartphone users do. For the rare client who doesn't, your dashboard flags them so your staff can call." },
+    { q: "Does my client data stay private?", a: "Data never leaves your Google Sheet. We only read appointment times and phone numbers — nothing is stored elsewhere." },
     { q: "What if my sheet format is different?", a: "We walk you through setup. Most sheets need 3 columns: name, phone number, date. We handle the rest." },
-    { q: "Can I customise the message?", a: "Yes — message templates are fully editable in your dashboard. Add your clinic name, preferred tone, language." },
-    { q: "What happens if a patient replies NO?", a: "It shows in your dashboard immediately so you can offer a reschedule. No more silent cancellations." },
+    { q: "Can I customise the message?", a: "Yes — message templates are fully editable in your dashboard. Add your business name, preferred tone, language." },
+    { q: "What happens if a client replies NO?", a: "It shows in your dashboard immediately so you can offer a reschedule. No more silent cancellations." },
   ]
 
   return (
-    <section style={{ background: 'var(--bg-navy)', padding: '140px 0' }}>
-      <div className="max-w-3xl mx-auto px-8">
+    <section className="section-lg-vpad" style={{ background: 'var(--bg-navy)' }}>
+      <div className="max-w-3xl mx-auto px-4 md:px-8">
         <h2 className="font-serif" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--text-on-dark)', fontWeight: 400, textAlign: 'center', marginBottom: 64 }}>
           Questions, answered.
         </h2>
@@ -976,9 +982,9 @@ function FAQSection() {
 function Footer() {
   return (
     <footer style={{ background: 'var(--bg-dark)', padding: '48px 0', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-      <div className="max-w-7xl mx-auto px-8" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+      <div className="max-w-7xl mx-auto px-4 md:px-8" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
         <span className="font-serif" style={{ fontSize: 22, color: 'var(--text-on-dark)' }}>FollowUp</span>
-        <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>Built for Indian clinics and salons.</p>
+        <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>Built for clinics, salons, studios & every appointment business in India.</p>
         <div style={{ display: 'flex', gap: 24 }}>
           <a href="#" className="footer-link" style={{ fontSize: 13, color: 'var(--text-grey)', textDecoration: 'none' }}>Privacy Policy</a>
           <a href="#" className="footer-link" style={{ fontSize: 13, color: 'var(--text-grey)', textDecoration: 'none' }}>Terms</a>
