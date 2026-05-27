@@ -11,6 +11,8 @@ interface ReminderRow {
   clinics: {
     name: string
     is_active: boolean
+    phone_number_id: string | null
+    whatsapp_access_token: string | null
   }
 }
 
@@ -25,7 +27,7 @@ export async function POST(request: NextRequest) {
 
   const { data: reminders, error: queryError } = await supabase
     .from('reminders')
-    .select('id, patient_name, patient_phone, appointment_at, clinics!inner(name, is_active)')
+    .select('id, patient_name, patient_phone, appointment_at, clinics!inner(name, is_active, phone_number_id, whatsapp_access_token)')
     .eq('status', 'pending')
     .gte('appointment_at', start)
     .lt('appointment_at', end)
@@ -49,6 +51,8 @@ export async function POST(request: NextRequest) {
         patientName: reminder.patient_name,
         clinicName,
         appointmentTime,
+        phoneNumberId: reminder.clinics.phone_number_id ?? undefined,
+        accessToken: reminder.clinics.whatsapp_access_token ?? undefined,
       })
 
       await supabase

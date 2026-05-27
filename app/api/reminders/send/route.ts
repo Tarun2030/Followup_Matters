@@ -20,7 +20,7 @@ export async function POST() {
 
   const { data: clinic } = await supabase
     .from('clinics')
-    .select('id, name')
+    .select('id, name, phone_number_id, whatsapp_access_token')
     .eq('user_id', user.id)
     .maybeSingle()
 
@@ -54,6 +54,8 @@ export async function POST() {
         patientName: reminder.patient_name,
         clinicName: clinic.name,
         appointmentTime,
+        phoneNumberId: clinic.phone_number_id ?? undefined,
+        accessToken: clinic.whatsapp_access_token ?? undefined,
       })
 
       await supabase

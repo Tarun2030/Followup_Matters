@@ -3,16 +3,20 @@ interface SendWhatsAppReminderParams {
   patientName: string
   clinicName: string
   appointmentTime: string
+  phoneNumberId?: string
+  accessToken?: string
 }
 
 export async function sendWhatsAppReminder(
   params: SendWhatsAppReminderParams
 ): Promise<{ messageId: string }> {
-  const token = process.env.WHATSAPP_TOKEN
-  const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID
+  const token = params.accessToken ?? process.env.WHATSAPP_TOKEN
+  const phoneNumberId = params.phoneNumberId ?? process.env.WHATSAPP_PHONE_NUMBER_ID
 
   if (!token || !phoneNumberId) {
-    throw new Error('WHATSAPP_TOKEN or WHATSAPP_PHONE_NUMBER_ID is not set')
+    throw new Error(
+      `WhatsApp credentials missing for clinic "${params.clinicName}". Add Phone Number ID and Access Token in clinic settings.`
+    )
   }
 
   const body = `Hi ${params.patientName}, your appointment at ${params.clinicName} is confirmed for tomorrow at ${params.appointmentTime}. Reply YES to confirm or NO to reschedule.`
